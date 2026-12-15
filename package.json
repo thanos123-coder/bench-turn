@@ -1,0 +1,19 @@
+{
+  "name": "bench-turn",
+  "version": "0.2.0",
+  "description": "Estimate when each Repair Café visitor can see a suitable volunteer and show the effect of adding another specialist.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "bench-turn": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "settings": [
+    {
+      "closing": 50
+    }
+  ],
+  "volunteers": [
+    {
+      "volunteer": "Val",
+      "categories": "Textiles|Bags",
+      "from": 0,
+      "until": 70,
+      "extra": false
+    },
+    {
+      "volunteer": "Kim",
+      "categories": "Textiles",
+      "from": 0,
+      "until": 60,
+      "extra": true
+    }
+  ],
+  "visitors": [
+    {
+      "ticket": "T01",
+      "category": "Textiles",
+      "arrival": 0,
+      "duration": 20
+    },
+    {
+      "ticket": "T02",
+      "category": "Textiles",
+      "arrival": 0,
+      "duration": 20
+    },
+    {
+      "ticket": "T03",
+      "category": "Textiles",
+      "arrival": 0,
+      "duration": 20
+    },
+    {
+      "ticket": "T04",
+      "category": "Ceramics",
+      "arrival": 15,
+      "duration": 10
+    }
+  ]
+}

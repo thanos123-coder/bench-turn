@@ -1,0 +1,34 @@
+{
+  "name": "Bench Turn",
+  "slug": "bench-turn",
+  "job": "Estimate when each Repair Café visitor can see a suitable volunteer and show the effect of adding another specialist.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "At a Repair Café, you need to decide whether to invite another textile volunteer. Three visitors arriving together for 20-minute consultations wait 0, 20 and 40 minutes with one specialist. A second specialist cuts the last wait to 20 minutes.",
+  "tables": {
+    "settings": "One row with closing as the event ending minute measured from opening. Starts must precede closing.",
+    "volunteers": "Use a unique volunteer alias, categories separated by |, from and until as availability boundaries in minutes, and extra as a boolean marking a proposed helper.",
+    "visitors": "Use a unique ticket, one category, arrival in minutes from opening and duration as positive whole consultation minutes."
+  },
+  "method": "Simulate the existing team and a second run including proposed helpers. In arrival order, breaking ties by input order, reserve the eligible volunteer offering the earliest start. The visit must finish within that person’s availability. Mark finishes after closing. Keep uncovered tickets separate from wait averages.",
+  "handoff": "Review queue for assigned starts, finishes and overruns. Inspect unserved by category and summary for mean wait and coverage in both scenarios. Lengthen uncertain visits before seeking another volunteer.",
+  "limits": "A reservation can delay a later visitor. Estimates describe consultations only. Repair outcomes and actual attendance are unknown.",
+  "checks": "The third simultaneous visit in the example starts at minute 20 with two helpers. A category without a matching helper has no start or wait estimate.",
+  "pilot": "Compare estimated and actual start times at one session and count missed visitors and overruns separately.",
+  "review": {
+    "change": "Added consultation minutes delivered under both closing policies and the time volunteers would spend past closing.",
+    "guide": "Compare previousMinutes and firmMinutes in closingComparison alongside the number served. Check minutesPastClosing before deciding whether to allow late finishes.",
+    "test": "A twenty-minute consultation replaced by two five-minute visits increases the number served from one to two while reducing total consultation time by ten minutes.",
+    "limit": "These are summed volunteer minutes. Simultaneous consultations count separately and waiting time is excluded."
+  },
+  "upgrade": {
+    "table": "closingComparison",
+    "title": "Compare firm and flexible closing",
+    "guide": "Compare servedByClosing with previousServed, then inspect gained and lost appointments separately. The finishByClosing table shows the revised volunteer and wait for every ticket.",
+    "example": "At minute 50 the existing team can finish two textile consultations by closing. Adding Kim allows all three to finish in time.",
+    "change": "Added a second simulation that frees time from overrunning bookings for later shorter consultations.",
+    "limit": "The finish deadline is applied to estimated consultation times and does not account for setup or unexpected delays."
+  },
+  "tip": "Consultations must start before closing and finish within the volunteer’s shift. A visit starting just before closing can still run past the public cutoff."
+}

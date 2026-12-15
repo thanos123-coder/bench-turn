@@ -1,0 +1,70 @@
+{
+  "title": "Kim can also handle ceramics",
+  "note": "Add Ceramics to Kim’s skills. With Kim present all four tickets are served, and T04 waits five minutes for a consultation starting at minute 20.",
+  "input": {
+    "settings": [
+      {
+        "closing": 50
+      }
+    ],
+    "volunteers": [
+      {
+        "volunteer": "Val",
+        "categories": "Textiles|Bags",
+        "from": 0,
+        "until": 70,
+        "extra": false
+      },
+      {
+        "volunteer": "Kim",
+        "categories": "Textiles|Ceramics",
+        "from": 0,
+        "until": 60,
+        "extra": true
+      }
+    ],
+    "visitors": [
+      {
+        "ticket": "T01",
+        "category": "Textiles",
+        "arrival": 0,
+        "duration": 20
+      },
+      {
+        "ticket": "T02",
+        "category": "Textiles",
+        "arrival": 0,
+        "duration": 20
+      },
+      {
+        "ticket": "T03",
+        "category": "Textiles",
+        "arrival": 0,
+        "duration": 20
+      },
+      {
+        "ticket": "T04",
+        "category": "Ceramics",
+        "arrival": 15,
+        "duration": 10
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "scenario": "Existing team",
+      "served": 3,
+      "unserved": 1,
+      "meanWait": 20,
+      "overruns": 1
+    },
+    {
+      "scenario": "With proposed helpers",
+      "served": 4,
+      "unserved": 0,
+      "meanWait": 6.25,
+      "overruns": 0
+    }
+  ]
+}
